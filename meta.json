@@ -1,0 +1,22 @@
+{
+  "company": "Flightradar24",
+  "scope": "paywall",
+  "live": "https://plykhvar-glitch.github.io/flightradar24-paywall-rebuild/",
+  "flows": [
+    { "channel": "Apple Ads", "term": "airspace", "headline": "See why the plane turned.", "paywall_opens_on": "ATC boundaries" },
+    { "channel": "Apple Ads", "term": "a321xlr", "headline": "Follow every A321XLR.", "paywall_opens_on": "A321XLR" },
+    { "channel": "Apple Ads", "term": "departures", "headline": "Know before the board does.", "paywall_opens_on": "Departures" }
+  ],
+  "today": { "text": "whatever they searched, it opens on the same five feature names", "source": "audit_frames" },
+  "prices": { "yearly": "$39.99", "monthly": "$6.99", "trial": "7 days", "source": "their paywall; monthly worked out from its Save 52%" },
+  "asks": [],
+  "paywall": { "headline": "Everything in Silver", "uses_answers": false },
+  "rebuild": "the map, the headline, the table and the review follow the search",
+  "ideas": [
+    { "n": 1, "title": "Open on what they searched for", "screen": "Paywall", "outcome": "CR +15–20%" },
+    { "n": 2, "title": "Show Gold on the map", "screen": "Paywall", "outcome": "CR +5–10%" },
+    { "n": 3, "title": "Turn the definitions into five rows", "screen": "Paywall", "outcome": "CR +10–20%" },
+    { "n": 4, "title": "Put both plans and the trial dates on screen", "screen": "Paywall", "outcome": "CR +5–15%" },
+    { "n": 5, "title": "Say how many people already pay", "screen": "Paywall", "outcome": "CR +10–15%" }
+  ]
+}

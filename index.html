@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="color-scheme" content="light">
+<title>Growth Audit — Flightradar24</title>
+<meta name="description" content="The Flightradar24 Gold screen, before and after, then opened on what each person searched for. A growth audit by Adapty.">
+<link rel="icon" href="img/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Shell: flightradar24.com — Open Sans, #F8C023 yellow, #327DB6 link blue, the dark chart map. Phone: their Upgrade options screen. */
+:root{
+  color-scheme:only light;
+  --ink:#222121; --ink-soft:#393939; --muted:#696767; --faint:#E4E4E4; --line:rgba(34,33,33,.12);
+  --card:#F4F4F4; --card2:#EAEAEA; --white:#FFFFFF;
+  --acc:#F8C023; --acc-d:#327DB6; --acc-t:#2C6D9F; --acc-soft:#FFF6DC;
+  --f:'Open Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --sf:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:clip}
+body{font-family:var(--f);color:var(--ink-soft);background:var(--white);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+img,video{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+@media(max-width:700px){.wrap{padding:0 16px}}
+
+/* ---- top bar: frosted pill with the N mark ---- */
+.nav{position:sticky;top:0;z-index:50;padding:12px 12px 0}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 10px 0 18px;height:60px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:32px;border:1px solid #E8E6E1;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+@media(max-width:700px){.nav-in{padding:0 8px 0 14px;gap:8px}}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.brand img{height:24px;width:auto}
+.nav-in .sep{width:1px;height:20px;background:var(--faint)}
+.nav-in .lbl{font-size:15px;color:var(--muted);white-space:nowrap}
+@media(max-width:780px){.nav-in .sep,.nav-in .lbl{display:none}}
+.tabs{margin-left:auto;display:flex;gap:2px;background:var(--card);border-radius:999px;padding:3px}
+.tabs button{height:38px;padding:0 16px;border-radius:999px;font-size:15.5px;font-weight:600;color:var(--muted)}
+@media(max-width:420px){.tabs button{padding:0 11px;font-size:14.5px}.brand span{display:none}}
+.tabs button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(30,30,20,.12)}
+.demo{height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;text-decoration:none;white-space:nowrap}
+.demo:hover{background:#26262A}
+@media(max-width:560px){.nav .demo{display:none}}
+.view{display:none}.view.on{display:block}
+.gold{background:linear-gradient(92deg,#FFC15C 0%,#F19411 55%,#E07F00 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ======================= OVERVIEW ======================= */
+.hero-in{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:end;padding-top:220px;padding-bottom:56px}
+@media(max-width:900px){.hero-frame{min-height:0}.hero-in{grid-template-columns:1fr;padding-top:200px;padding-bottom:36px}}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:12.5px;color:rgba(255,255,255,.66)}
+.hero h1{font-weight:700;font-size:clamp(40px,5vw,70px);line-height:1.04;letter-spacing:-.025em;margin-top:18px;max-width:820px}
+.hero h1 .ans{display:inline-flex;align-items:center;gap:.22em;background:#191919;border:1px solid rgba(248,192,35,.45);border-radius:.32em;padding:.02em .3em .06em;margin:.04em 0;transition:opacity .25s,transform .25s;color:#fff}
+.hero h1 .ans img{width:.82em;height:.82em;border-radius:.2em}
+.hero h1 .ans.out{opacity:0;transform:translateY(8px)}
+.hero h1 .dim{color:rgba(255,255,255,.5)}
+.hero .lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.55;margin-top:22px;max-width:660px;color:rgba(255,255,255,.84)}
+.cta-row{display:flex;gap:12px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.btn-w{height:54px;padding:0 28px;border-radius:14px;background:#fff;color:#000;font-size:16.5px;font-weight:600;display:inline-flex;align-items:center;gap:10px}
+.btn-w:hover{background:#FFE9CC}
+.btn-o{height:54px;padding:0 24px;border-radius:14px;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:16.5px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn-o:hover{background:rgba(255,255,255,.08)}
+.byline{margin-top:16px;font-size:14.5px;color:rgba(255,255,255,.55)}
+.fan{position:relative;height:470px}
+.fan img{position:absolute;width:206px;aspect-ratio:1287/2796;object-fit:cover;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.fan .j{width:84px;height:84px;border-radius:20px;aspect-ratio:auto;left:41%;bottom:-6px;z-index:4;border:1px solid rgba(255,255,255,.18)}
+@media(max-width:900px){.fan{height:330px}.fan img{width:138px;border-radius:12px}.fan .j{width:60px;height:60px;border-radius:14px}}
+
+.stats{margin:12px 12px 0;border-radius:24px;background:var(--card)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 18px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-weight:700;font-size:42px;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+.stat b i{font-style:normal;color:var(--acc-d)}
+.stat span{display:block;font-size:14.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+@media(max-width:800px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}.stat b{font-size:34px}}
+
+.sec{padding:96px 0}
+@media(max-width:700px){.sec{padding:64px 0}}
+.sec-h{font-weight:700;letter-spacing:-.025em;font-size:clamp(32px,4.2vw,52px);line-height:1.08;max-width:980px;color:var(--ink)}
+.sec-h b{font-weight:700;color:var(--acc-d)}
+.sec-p{font-size:18px;line-height:1.6;color:var(--muted);margin-top:18px;max-width:780px}
+.kick{text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:12.5px;color:var(--acc-t);margin-bottom:14px}
+
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.flowp{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.flowp div{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;color:var(--ink-soft);line-height:1.45}
+.flowp i{font-style:normal;flex:none;width:26px;height:26px;border-radius:8px;background:var(--ink);color:var(--acc);display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.flowp b{font-weight:700;color:var(--ink)}
+.flowp .k2{text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:12px;color:var(--muted);margin-top:8px}
+.note{background:var(--card);border-radius:18px;padding:22px 24px}
+.note h4{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.note h4 i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--acc);color:#000;display:grid;place-items:center;font-size:12.5px}
+.note p{font-size:15.5px;color:var(--muted);line-height:1.55}
+.note+.note{margin-top:10px}
+
+/* where Premium opens */
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+@media(max-width:860px){.entries{grid-template-columns:1fr}}
+.ent{background:var(--card);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;text-align:left;cursor:pointer;transition:background .15s,box-shadow .15s}
+.ent:hover{background:var(--card2)}
+.ent .pv{height:290px;border-radius:16px;overflow:hidden;position:relative;background:#000;color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:flex-end}
+.ent .pv::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 0%,rgba(248,192,35,.4),rgba(0,0,0,0) 70%)}
+.ent .pv>*{position:relative;z-index:2}
+.ent .pv .tag{position:absolute;left:14px;top:14px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(248,192,35,.5);padding:5px 9px;border-radius:999px}
+.ent .pv .ico{width:60px;height:60px;border-radius:15px;margin-bottom:auto;margin-top:38px}
+.ent .pv b{font-weight:700;font-size:25px;line-height:1.15;letter-spacing:-.01em}
+.ent .pv span{font-size:14px;color:rgba(255,255,255,.72);line-height:1.42;margin-top:6px}
+.ent h4{font-size:19px;font-weight:700;color:var(--ink);line-height:1.3}
+.ent dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px;line-height:1.42}
+.ent dt{color:var(--muted);font-weight:600;white-space:nowrap}
+.ent dd{color:var(--ink-soft)}
+.ent u{font-size:15px;font-weight:700;color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--acc)}
+.asa{margin-top:16px;font-size:14.5px;color:var(--muted);max-width:900px}
+
+/* the five ideas */
+.list{margin-top:40px;display:flex;flex-direction:column;max-width:980px;border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:72px 1fr;gap:18px;padding:26px 6px;cursor:pointer;border-bottom:1px solid var(--line);transition:background .2s}
+.it:hover{background:var(--card)}
+@media(max-width:600px){.it{grid-template-columns:44px 1fr;gap:10px}}
+.it .em{font-size:40px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--acc-d)}
+.it h3{font-size:22px;font-weight:700;line-height:1.28;color:var(--ink);letter-spacing:-.01em}
+.it p{font-size:16px;color:var(--muted);margin-top:6px;line-height:1.55;max-width:780px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;flex-wrap:wrap}
+.out{display:inline-flex;align-items:baseline;gap:8px;background:#111;color:var(--acc);padding:6px 13px;border-radius:999px;font-weight:700;font-size:15px}
+.out small{font-weight:600;font-size:13px;color:rgba(255,255,255,.7)}
+.see{font-size:15px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--acc)}
+
+/* the outcome */
+.outc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+@media(max-width:860px){.outc{grid-template-columns:1fr}}
+.osh{position:relative;overflow:hidden;color:#fff;border-radius:24px;padding:36px 32px;display:flex;flex-direction:column;justify-content:flex-end;min-height:560px;background:#000}
+.osh::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 0%,rgba(248,192,35,.55),rgba(140,98,30,.18) 50%,rgba(0,0,0,0) 80%)}
+.osh>*{position:relative;z-index:2}
+.osh .n{width:56px;margin:0 auto auto;filter:drop-shadow(0 0 20px rgba(248,192,35,.6))}
+.osh .k{text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:12px;color:rgba(255,255,255,.66)}
+.osh h3{font-size:34px;font-weight:700;letter-spacing:-.02em;margin-top:8px;line-height:1.1;max-width:480px}
+.osh .nums{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.osh .nums div{background:#191919;border-radius:16px;padding:14px 20px;min-width:130px}
+.osh .nums b{display:block;font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.osh .nums span{font-size:14px;color:rgba(255,255,255,.75)}
+.osh .cap{font-size:15px;color:rgba(255,255,255,.74);margin-top:18px;line-height:1.5;max-width:470px}
+.dos{display:flex;flex-direction:column;gap:12px}
+.do{background:var(--card);border-radius:22px;padding:24px 26px;flex:1}
+.do .k{text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:12px;color:var(--acc-t);margin-bottom:6px}
+.do h4{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.do p{font-size:15.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.endcta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:40px}
+.btn-k{height:56px;padding:0 32px;border-radius:14px;background:#000;color:#fff;font-size:16.5px;font-weight:600;display:inline-flex;align-items:center}
+.btn-k:hover{background:#26262A}
+.btn-l{height:56px;padding:0 28px;border-radius:14px;border:1.5px solid var(--ink);color:var(--ink);font-size:16.5px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
+.foot{font-size:13.5px;color:var(--muted);line-height:1.6;padding:30px 0 60px;border-top:1px solid var(--line);margin-top:36px}
+
+/* ======================= PROTOTYPE VIEW ======================= */
+.pwv{padding-top:48px;padding-bottom:70px}
+.pwv>h1{font-weight:700;letter-spacing:-.025em;font-size:clamp(34px,4.4vw,56px);line-height:1.06;color:var(--ink)}
+.pwv>h1 b{font-weight:700;color:var(--acc-d)}
+.pwv .sub{font-size:18px;color:var(--muted);margin-top:14px;max-width:920px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.seg{display:inline-flex;background:var(--card);border-radius:999px;padding:3px}
+.seg button{height:36px;padding:0 14px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(30,30,20,.12)}
+.wt{height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.wt.on{background:var(--acc-d)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps button{height:44px;padding:0 18px;border-radius:999px;background:var(--card);font-size:15.5px;font-weight:600;color:var(--ink-soft);transition:all .15s}
+.steps button:hover{background:var(--card2)}
+.steps button.on{background:var(--ink);color:var(--acc)}
+.steps button.td{background:#fff;box-shadow:inset 0 0 0 1.5px var(--faint);color:var(--muted)}
+.steps button.td.on{background:var(--muted);color:#fff;box-shadow:none}
+.stcap{margin-top:14px;font-size:16px;color:var(--muted);min-height:24px;max-width:940px}
+.stcap b{font-weight:700;color:var(--ink)}
+.dcap{margin-top:14px;height:0;overflow:hidden;transition:height .25s}
+.dcap.on{height:58px}
+.dcap-in{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:16px;padding:0 18px;height:58px;font-size:15.5px}
+.dcap-in .pr{flex:none;width:120px;height:4px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+.dcap-in .pr i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.dcap-in span{flex:1}
+@media(max-width:600px){.dcap.on{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;margin:0;height:auto}.dcap-in{height:auto;min-height:58px;padding:10px 14px;font-size:14px}.dcap-in .pr{width:60px}}
+.trio{display:flex;gap:28px;justify-content:center;margin-top:26px;--sc:.8}
+@media(max-width:899px){.trio{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 14px;margin-left:-16px;margin-right:-16px;gap:16px;scrollbar-width:none}.trio::-webkit-scrollbar{display:none}}
+.tcol{flex:none;display:flex;flex-direction:column;align-items:center;scroll-snap-align:center}
+.apill{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 4px;border-radius:999px;background:var(--card);font-size:14px;font-weight:600;color:var(--ink-soft);margin-bottom:14px;max-width:calc(390px * var(--sc) + 20px);white-space:nowrap;overflow:hidden}
+.apill img{width:26px;height:26px;border-radius:7px;flex:none}
+.apill .tx{overflow:hidden;text-overflow:ellipsis}
+.pbox{width:calc(390px * var(--sc));height:calc(844px * var(--sc));position:relative}
+.phone{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--sc));transform-origin:0 0;border-radius:58px;background:#0c0c0c;padding:12px;box-shadow:0 30px 60px rgba(30,30,20,.22),0 0 0 2px #2c2c2c inset}
+.tcol.ring .phone{box-shadow:0 30px 60px rgba(30,20,30,.22),0 0 0 6px var(--ring)}
+.tlab{margin-top:16px;text-align:center;max-width:calc(390px * var(--sc) + 10px);min-height:62px}
+.tlab b{display:block;text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:12px;color:var(--ink)}
+.tlab span{display:block;font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.ansf{margin-top:10px;width:calc(390px * var(--sc));background:var(--card);border-radius:16px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:left}
+.ansf label{display:flex;flex-direction:column;font-size:11px;color:var(--muted);background:var(--white);border-radius:10px;padding:5px 9px 4px;min-width:0}
+.ansf label.w{grid-column:1/-1}
+.ansf select{font-size:13.5px;font-weight:700;color:var(--ink);padding:1px 14px 1px 0;appearance:none;-webkit-appearance:none;width:100%;cursor:pointer;outline:0;text-overflow:ellipsis;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23777' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") right 2px center no-repeat}
+.finger{position:absolute;z-index:30;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(30,30,20,.35),0 6px 18px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:left .38s var(--ease),top .38s var(--ease),transform .12s,opacity .2s}
+.finger.on{opacity:1}.finger.press{transform:scale(.72)}
+
+.ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:56px}
+@media(max-width:800px){.ideas{grid-template-columns:1fr}}
+.idea{background:var(--card);border-radius:20px;padding:22px 24px;cursor:pointer;transition:background .15s}
+.idea:hover{background:var(--card2)}
+.idea:last-child{grid-column:1/-1}
+.idea .n{text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:12px;color:var(--acc-t)}
+.idea h3{font-size:20px;font-weight:700;margin-top:4px;line-height:1.28;color:var(--ink);letter-spacing:-.01em}
+.idea p{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.55}
+.idea .kept{font-size:13.5px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.qr{position:relative;overflow:hidden;display:flex;gap:26px;align-items:center;color:#fff;border-radius:24px;padding:32px;margin-top:40px;flex-wrap:wrap;background:#000}
+.qr::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 90% at 30% 0%,rgba(248,192,35,.45),rgba(0,0,0,0) 70%)}
+.qr>*{position:relative;z-index:2}
+.qr img.code{width:135px;height:135px;background:#fff;image-rendering:pixelated;border-radius:6px}
+.qr h3{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.qr p{font-size:15.5px;color:rgba(255,255,255,.8);margin-top:6px;max-width:480px}
+.qr .demo{margin-left:auto;background:#fff;color:#000}
+.qr .demo:hover{background:#FFE9CC}
+@media(max-width:1080px){.qr img.code{display:none}}
+@media(max-width:700px){.qr .demo{margin-left:0}}
+
+.scr{position:absolute;inset:12px;border-radius:46px;overflow:hidden;color-scheme:only dark;
+  --c-bg:#000; --c-card:#191919; --c-card2:#232325; --c-line:#2C2C2E; --c-ink:#FFFFFF; --c-ink2:#D4D4D8; --c-mute:#8D8D93; --c-gold:#E1B55D; --c-goldt:#E1B55D; --c-or:#FF9500; --c-btn:#FFFFFF; --c-btnt:#000; --c-glow:.55; --c-tg:#0B84FF; --c-bub:#1F1F21; --c-bubo:#2B5278;
+  background:var(--c-bg);color:var(--c-ink);font-family:var(--f);display:flex;flex-direction:column}
+.phone.lt .scr{color-scheme:only light;--c-bg:#F2F2F7; --c-card:#FFFFFF; --c-card2:#F4F4F6; --c-line:#E1E1E6; --c-ink:#000; --c-ink2:#3A3A3C; --c-mute:#6D6D72; --c-goldt:#A27A2B; --c-btn:#000; --c-btnt:#fff; --c-glow:.4; --c-bub:#FFFFFF; --c-bubo:#E1FEC6}
+.sb{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 36px;font-size:15px;font-weight:600;font-family:-apple-system,sans-serif;position:relative;z-index:6;color:var(--c-ink)}
+.sb.ov{position:absolute;left:0;right:0;top:0}
+.sb .isl{position:absolute;left:50%;top:11px;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px}
+.sb .ic{display:flex;gap:5px;align-items:center}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-foot{flex:none;position:relative;z-index:4}
+.toast{position:absolute;left:50%;bottom:160px;transform:translateX(-50%) translateY(10px);background:rgba(40,40,42,.96);color:#fff;font:600 13.5px/1.3 var(--f);padding:10px 15px;border-radius:999px;opacity:0;transition:all .25s;pointer-events:none;z-index:40;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.pulse{animation:pulse 1.6s ease-out 2}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(248,192,35,.95)}100%{box-shadow:0 0 0 16px rgba(248,192,35,0)}}
+.phone.pulse{animation:pring 1.6s ease-out 2}
+@keyframes pring{0%{box-shadow:0 0 0 0 rgba(248,192,35,.95)}100%{box-shadow:0 0 0 26px rgba(248,192,35,0)}}
+.db-tap{animation:tapme 1.8s ease-out infinite}
+@keyframes tapme{0%{box-shadow:0 0 0 0 rgba(248,192,35,.7)}70%,100%{box-shadow:0 0 0 12px rgba(248,192,35,0)}}
+
+/* ===== Flightradar24 shell overrides ===== */
+.sec-h,.hero h1,.pwv>h1{font-weight:700}
+.sec-h b,.pwv>h1 b{color:var(--acc-d)}
+.brand .lg{display:block;width:150px;height:36px;background:var(--ink);-webkit-mask:url(img/logo.svg) left center/contain no-repeat;mask:url(img/logo.svg) left center/contain no-repeat}
+@media(max-width:420px){.brand .lg{width:112px}}
+.btn-w,.btn-o,.btn-k,.btn-l{border-radius:8px}
+.btn-w{background:var(--acc);color:#222121}.btn-w:hover{background:#FFD04A}
+.demo{border-radius:999px}
+.stats,.note,.ent,.do,.idea{border-radius:14px}
+.out{background:#303030}
+.flowp i,.note h4 i{border-radius:50%}
+.flowp i{background:#303030}
+.hero-frame{margin:-72px 12px 0;border-radius:20px;overflow:hidden;position:relative;min-height:820px;display:flex;align-items:center;color:#fff;background:#14181B}
+.hero-bg{position:absolute;inset:0;background:url(img/world.jpg) 62% 40%/cover;opacity:.95}
+.hero-cv{position:absolute;inset:0;width:100%;height:100%}
+.hero-sc{position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,21,24,.94) 6%,rgba(17,21,24,.66) 46%,rgba(17,21,24,.12) 80%),linear-gradient(180deg,rgba(17,21,24,.6),transparent 22%)}
+.hero-in{padding-top:120px;padding-bottom:56px;align-items:center;grid-template-columns:1.2fr .8fr}
+.hero h1{font-size:clamp(34px,4vw,56px);line-height:1.12}
+.stat b i{color:var(--acc)}
+.nav-in{background:rgba(255,255,255,.95)}
+.nav .demo{border-radius:999px}
+.hero h1 .ans{background:#fff;border:0;border-radius:.24em;color:#222121;font-weight:600;font-size:.86em;padding:.08em .34em .12em .3em;gap:.26em}
+.hero h1 .ans svg{width:.72em;height:.72em;color:#8A8A8E;flex:none}
+.hero h1 .y{color:var(--acc)}
+.hstage{position:relative;height:640px;display:flex;justify-content:center;align-items:center;--sc:.72}
+.radar{position:absolute;width:620px;height:620px;left:50%;top:50%;margin:-310px 0 0 -310px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 76px,rgba(248,192,35,.2) 76px 77px)}
+.radar::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(248,192,35,.26),rgba(248,192,35,0) 24%,transparent 0);animation:sweep 6s linear infinite reverse}
+@keyframes sweep{to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.radar::after{animation:none}}
+@media(max-width:900px){.hero-frame{min-height:0}.hero-in{grid-template-columns:1fr;padding-top:120px;padding-bottom:36px}.hstage{height:620px}.radar{width:420px;height:420px;margin:-210px 0 0 -210px}.hero-sc{background:rgba(17,21,24,.66)}}
+
+/* before and after */
+.ba{display:grid;grid-template-columns:auto 1fr;gap:44px;margin-top:44px;align-items:start}
+.ba-st{position:sticky;top:88px;--sc:.7}
+.ba-pair{display:flex;gap:22px}
+.ba-col{display:flex;flex-direction:column;align-items:center}
+.ba-h{display:flex;align-items:center;gap:8px;height:34px;font-weight:700;font-size:15px;color:var(--ink);margin-bottom:10px}
+.ba-h i{font-style:normal;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#A4A1A1;color:#fff}
+.ba-h i.a{background:var(--acc);color:#222121}
+.ba-sw{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;align-items:center;font-size:13.5px;color:var(--muted);max-width:570px}
+.ba-sw button{height:34px;padding:0 13px;border-radius:999px;background:var(--card);font-weight:600;font-size:13.5px;color:var(--ink-soft)}
+.ba-sw button.on{background:#303030;color:var(--acc)}
+.ba-li{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.bi{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:22px 12px 22px 10px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s}
+.bi:hover,.bi.on{background:var(--card)}
+.bi .nn,.mk{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#222121;font-weight:800;font-size:15px}
+.bi h3{font-size:20px;font-weight:700;line-height:1.28;color:var(--ink);letter-spacing:-.01em}
+.bi dl{margin-top:8px;display:grid;grid-template-columns:54px 1fr;gap:5px 10px;font-size:15.5px;line-height:1.5}
+.bi dt{font-weight:700;color:var(--muted)}.bi dd{color:var(--ink-soft)}
+.bi .row{margin-top:12px}
+.mk{position:absolute;z-index:12;width:30px;height:30px;box-shadow:0 0 0 3px #fff,0 4px 12px rgba(0,0,0,.35);display:none;font-family:var(--f);font-style:normal!important;color:#222121!important}
+.ba .mk{display:grid}
+.ba .mk.hot{animation:pulse 1.4s ease-out 2}
+@media(max-width:1120px){.ba{grid-template-columns:1fr}.ba-st{position:static}.ba-pair{justify-content:center}.ba-sw{margin-left:auto;margin-right:auto}}
+@media(max-width:700px){.ba-st{--sc:.44}.ba-pair{gap:10px}.mk{width:44px;height:44px;font-size:22px}.bi{padding-left:2px;grid-template-columns:34px 1fr;gap:10px}}
+.small{margin-top:18px;background:var(--card);border-radius:14px;padding:18px 20px;font-size:15px;color:var(--muted);line-height:1.55}
+.small b{color:var(--ink)}
+
+/* apple ads */
+.ent .pv{height:250px;background:#222;padding:16px}
+.ent .pv::before{background:linear-gradient(180deg,rgba(20,24,27,.25) 10%,rgba(20,24,27,.72) 60%,rgba(20,24,27,.95) 92%);z-index:1}
+.ent .pv .bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.ent .pv .q{position:absolute;z-index:3;left:14px;right:14px;top:14px;height:40px;border-radius:11px;background:#fff;color:#222;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:16px;font-weight:600}
+.ent .pv .q svg{width:17px;height:17px;color:#8A8A8E}
+.ent .pv b{font-size:25px;line-height:1.16}
+.share{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.share b{font-size:30px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1}
+.share span{font-size:13.5px;line-height:1.35;color:var(--muted)}
+.share .br{grid-column:1/-1;height:8px;border-radius:4px;background:#DADADD;overflow:hidden}
+.share .br i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.kw{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:860px){.kw{grid-template-columns:1fr}}
+.kwc{background:var(--card);border-radius:14px;padding:22px 24px}
+.kwc h4{font-size:18px;color:var(--ink);font-weight:700}
+.kwc p{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.55}
+.kr{display:grid;grid-template-columns:118px 1fr 46px;gap:12px;align-items:center;font-size:14.5px;margin-top:9px;color:var(--ink-soft)}
+.kr.h{margin-top:16px;font-weight:700;font-size:12.5px;color:var(--muted)}
+.kr .b{height:14px;border-radius:0 4px 4px 0;background:transparent}
+.kr .b i{display:block;height:100%;background:#327DB6;border-radius:0 4px 4px 0;min-width:3px}
+.kr em{font-style:normal;font-weight:700;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.chipx{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.chipx span{font-size:14px;font-weight:600;background:#fff;border-radius:8px;padding:6px 11px;color:var(--ink-soft);text-decoration:line-through;text-decoration-color:#FD8C8C;text-decoration-thickness:2px}
+
+.osh{background:#14181B url(img/atc.jpg) 40% 0/auto 72% no-repeat;border-radius:16px}
+.osh::before{background:linear-gradient(180deg,rgba(20,24,27,.05) 10%,#14181B 66%)}
+.osh .nums div{background:#303030;border-radius:10px}.osh .nums b{color:var(--acc)}
+.qr{background:#14181B url(img/world.jpg) 70% 45%/cover;border-radius:16px}
+.qr::before{background:linear-gradient(90deg,#14181B 30%,rgba(20,24,27,.35))}
+.qr .demo{background:var(--acc);color:#222121}.qr .demo:hover{background:#FFD04A}
+.apill{padding-left:12px}.apill svg{width:15px;height:15px;color:var(--muted);flex:none}
+.ansf{grid-template-columns:1fr;border-radius:12px}
+.tlab b{letter-spacing:.06em;font-size:13px;text-transform:none}
+
+/* ===== inside the phone: Flightradar24. Every class is fr- ===== */
+.scr{--c-bg:#fff; --c-card:#F4F4F4; --c-line:#DDDDDD; --c-ink:#222121; --c-ink2:#393939; --c-mute:#6E6D6D; --c-blue:#327DB6; --c-gold:#F8C023; --c-gsoft:#FFF6DC; --c-green:#6CCB78; --c-greent:#3C9A49; --c-foot:#EDEDED; --c-fcard:#fff; --c-tab:#EDEDED;
+  color-scheme:only light;background:var(--c-bg);color:var(--c-ink);font-family:var(--sf)}
+.phone.dk .scr{--c-bg:#222121; --c-card:#303030; --c-line:#444343; --c-ink:#FFFFFF; --c-ink2:#E4E4E4; --c-mute:#A9A7A7; --c-blue:#6DB4E8; --c-gsoft:#3B3420; --c-greent:#7DDB89; --c-foot:#191919; --c-fcard:#303030; --c-tab:#3C3B3B;color-scheme:only dark}
+.fr-top{flex:none;position:relative;background:#2F4F6D url(img/head.jpg) 12% 0/auto 150% no-repeat;color:#fff;padding-bottom:0}
+.fr-top .sb{color:#fff}
+.fr-nav{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:600;font-size:17px;margin-bottom:8px}
+.fr-nav button{width:38px;height:38px;border-radius:50%;background:rgba(196,212,224,.82);color:#111;display:grid;place-items:center}
+.fr-nav svg{width:19px;height:19px}
+.fr-tabs{display:grid;grid-template-columns:.75fr .75fr 1fr;align-items:end;gap:1px}
+.fr-tabs.s{grid-template-columns:.75fr 1fr .75fr}.fr-tabs.f{grid-template-columns:1fr .75fr .75fr}
+.fr-tabs button{height:33px;background:var(--c-tab);color:var(--c-ink2);font-size:14.5px;border-top:9px solid var(--t);line-height:1}
+.fr-tabs button.on{height:40px;background:var(--c-bg);font-size:19px;border-top-width:14px;border-radius:2px 2px 0 0;color:var(--c-ink)}
+/* hero map */
+.fr-hero{position:relative;height:184px;background:#1b2226;overflow:hidden;touch-action:pan-y}
+.fr-hero>img,.fr-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+.fr-hero>img{animation:fadein .35s}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.fr-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(0deg,rgba(15,18,20,.78),transparent);pointer-events:none}
+.fr-cap{position:absolute;left:12px;right:12px;bottom:47px;z-index:4;color:#fff;font-size:12.5px;font-weight:600;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.8);pointer-events:none}
+.fr-lay{position:absolute;left:0;right:0;bottom:9px;z-index:5;display:flex;gap:6px;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+.fr-lay::-webkit-scrollbar{display:none}
+.fr-lay button{flex:none;height:30px;padding:0 12px;border-radius:15px;background:rgba(34,33,33,.82);color:#fff;font-size:13px;font-weight:600}
+.fr-lay button.on{background:#F8C023;color:#222121}
+@property --p{syntax:'<percentage>';inherits:true;initial-value:50%}
+.fr-cmp{position:absolute;inset:0;--p:50%;cursor:ew-resize;touch-action:pan-y}
+.fr-cmp.intro{animation:wipe 1.7s var(--ease)}
+@keyframes wipe{0%{--p:96%}55%{--p:22%}100%{--p:50%}}
+.fr-cmp .g{clip-path:inset(0 0 0 var(--p))}
+.fr-cmp .h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;margin-left:-1px;z-index:3;box-shadow:0 0 8px rgba(0,0,0,.5)}
+.fr-cmp .h::after{content:"‹ ›";position:absolute;left:50%;top:42%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;color:#222;font:800 15px/32px var(--sf);text-align:center;letter-spacing:1px}
+.fr-cmp span{position:absolute;top:11px;font-size:12px;font-weight:700;border-radius:6px;padding:4px 9px;z-index:3}
+.fr-cmp .lf{left:12px;background:#FD8C8C;color:#3b1111}.fr-cmp .rg{right:12px;background:#F8C023;color:#222}
+.fr-hd{padding:11px 18px 0;position:relative;border-radius:8px}
+.fr-hd h2{font-size:24px;line-height:1.14;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.fr-hd p{font-size:14.5px;line-height:1.38;color:var(--c-mute);margin-top:5px}
+/* table */
+.fr-tb{margin:9px 12px 0;position:relative;border-radius:10px}
+.fr-tr{display:grid;grid-template-columns:1fr 54px 54px 68px;align-items:center;min-height:30px;font-size:13.5px;border-top:1px solid var(--c-line)}
+.fr-tr>*{text-align:center;padding:5px 2px}
+.fr-tr>:first-child{text-align:left;padding-left:6px;font-weight:500;color:var(--c-ink)}
+.fr-tr.hd{border-top:0;min-height:28px;font-weight:700;font-size:12.5px;color:var(--c-mute)}
+.fr-tr>.c{align-self:stretch;display:grid;place-items:center;background:var(--c-gsoft);color:var(--c-ink);font-weight:700}
+.fr-tr.hd>.c{background:#F8C023;color:#222121;border-radius:8px 8px 0 0}
+.fr-tb.s .fr-tr>.c{background:var(--c-card)}.fr-tb.s .fr-tr.hd>.c{background:#A4A1A1;color:#fff}
+.fr-tb.f .fr-tr.hd>.c{background:#FD8C8C;color:#3b1111}.fr-tb.f .fr-tr>.c{background:var(--c-card)}
+.fr-tb.s .fr-tr{grid-template-columns:1fr 50px 66px 60px}.fr-tr>*+*{white-space:nowrap}
+.fr-tr svg{width:17px;height:17px;color:var(--c-greent);display:block;margin:0 auto}
+.fr-tr .n{color:var(--c-mute);opacity:.6}
+.fr-all{display:flex;justify-content:space-between;align-items:center;width:calc(100% - 24px);margin:0 12px;padding:11px 6px;font-size:14.5px;font-weight:600;color:var(--c-blue);border-top:1px solid var(--c-line)}
+.fr-all svg{width:16px;height:16px;transition:transform .2s}.fr-all.o svg{transform:rotate(180deg)}
+.fr-more{margin:0 18px 6px;font-size:13.5px;line-height:1.5;color:var(--c-mute)}
+.fr-more b{display:block;color:var(--c-ink);margin-top:8px}
+/* trial */
+.fr-trial{margin:8px 18px 0;display:grid;grid-template-columns:1fr 1fr;position:relative;border-radius:8px}
+.fr-trial div{position:relative;padding-top:20px;font-size:13px;line-height:1.35;color:var(--c-mute)}
+.fr-trial div b{display:block;color:var(--c-ink);font-size:14.5px}
+.fr-trial div::before{content:"";position:absolute;left:0;top:4px;width:11px;height:11px;border-radius:50%;background:var(--c-green);z-index:2}
+.fr-trial div:first-child::after{content:"";position:absolute;left:5px;right:0;top:8px;height:3px;background:var(--c-green)}
+.fr-trial div:last-child::before{background:#F8C023}
+.fr-rv{margin:16px 12px 18px;background:var(--c-card);border-radius:10px;padding:13px 15px}
+.fr-rv .s{color:#F8C023;letter-spacing:2px;font-size:14px}
+.fr-rv p{font-size:14.5px;line-height:1.42;color:var(--c-ink);margin-top:3px}
+.fr-rv small{display:block;font-size:12.5px;color:var(--c-mute);margin-top:5px}
+/* footer card: theirs */
+.fr-foot{background:var(--c-foot);padding:7px 7px 12px}
+.fr-fc{background:var(--c-fcard);border:1px solid var(--c-line);border-radius:12px;padding:9px 12px 10px;position:relative}
+.fr-pf{display:flex;justify-content:center;gap:12px;font-size:12.5px;font-weight:600;color:var(--c-ink2);position:relative;border-radius:8px;white-space:nowrap}
+.fr-pf i{font-style:normal;color:#E5A900}
+.fr-pl{display:grid;grid-template-columns:1.18fr .82fr;gap:8px;margin-top:11px;position:relative;border-radius:8px}
+.fr-pl button{position:relative;text-align:left;border:1.5px solid var(--c-line);border-radius:8px;padding:8px 10px 7px;font-size:12.5px;line-height:1.3;color:var(--c-mute)}
+.fr-pl button b{display:block;font-size:15.5px;color:var(--c-ink);white-space:nowrap}
+.fr-pl button.on{border:2px solid var(--pc,#F8C023);background:var(--c-gsoft);padding:7.5px 9.5px 6.5px}
+.fr-pl .tg{position:absolute;right:8px;top:-9px;background:#6CCB78;color:#0d3314;font-size:11.5px;font-weight:700;border-radius:5px;padding:2px 7px}
+.fr-cta{display:block;width:100%;height:46px;border-radius:6px;background:#6CCB78;color:#fff;font-size:17px;font-weight:600;margin-top:9px;text-shadow:0 1px 1px rgba(20,80,30,.25)}
+.fr-nt{text-align:center;font-size:12.5px;color:var(--c-mute);margin-top:7px}
+/* today, as captured */
+.td-top{flex:none;width:100%}
+.td-b{position:relative}.td-b>img{width:100%}
+.td-more{padding:20px 30px 28px;text-align:center;font-size:13.5px;line-height:1.45;color:#6E6D6D;background:#fff;font-family:var(--sf)}
+.td-f{background:#EDEDED;padding:7px 6px 10px;color:#393939}
+.td-c{background:#fff;border:1px solid #D5D5D5;border-radius:10px;padding:13px 13px 10px;text-align:center;font-size:12.5px;position:relative}
+.td-c b{display:block;font-size:13.5px;font-weight:600;line-height:1.6}
+.td-c .fr-cta{height:35px;font-size:14px;margin-top:4px;font-weight:500}
+.td-c p{margin-top:7px}.td-c p em{font-style:normal;color:#58B765;font-weight:600}.td-c p u{color:#327DB6;font-weight:600}
+.td-c svg{position:absolute;right:18px;top:0;width:18px;height:19px}
+.td-d{display:flex;gap:9px;justify-content:center;padding:8px 0 6px}.td-d i{width:7px;height:7px;border-radius:50%;background:#CFCFCF}.td-d i:last-child{background:#F8C023}
+/* App Store search */
+.as{background:#fff;height:100%;display:flex;flex-direction:column;color:#000}
+.as .sb{color:#000}
+.as-s{display:flex;align-items:center;gap:10px;padding:6px 16px 10px;font-size:16px;color:#0A7AFF}
+.as-s div{flex:1;height:38px;border-radius:11px;background:#EEEEF0;color:#000;display:flex;align-items:center;gap:7px;padding:0 11px;font-size:17px}
+.as-s svg{width:16px;height:16px;color:#8A8A8E}
+.as-ad{background:#EDF5FD;margin:4px 8px 0;border-radius:18px;padding:14px 12px 14px;position:relative}
+.as-h{display:grid;grid-template-columns:62px 1fr auto;gap:11px;align-items:center}
+.as-h img{width:62px;height:62px;border-radius:14px}
+.as-h b{font-size:15.5px;font-weight:600;line-height:1.2;display:block}
+.as-h small{font-size:12.5px;color:#6C6C70;display:block;line-height:1.35}
+.as-h .ad{display:inline-block;border:1px solid #0A7AFF;color:#0A7AFF;font-size:10.5px;font-weight:600;border-radius:4px;padding:0 5px;margin-right:5px}
+.as-h button{background:#0A7AFF;color:#fff;font-weight:700;font-size:15px;border-radius:999px;height:31px;padding:0 18px}
+.as-g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:13px}.as-g img{width:100%;border-radius:11px}
+.as-k{padding:20px 20px;display:flex;flex-direction:column;gap:22px}
+.as-k div{display:grid;grid-template-columns:62px 1fr;gap:11px;align-items:center}.as-k i{height:62px;border-radius:14px;background:#EFEFF1;display:block}.as-k u{display:block;height:11px;border-radius:5px;background:#EFEFF1;width:70%}.as-k u+u{width:42%;margin-top:8px}
+/* app map */
+.mp{position:absolute;inset:0;background:#6c8399}
+.mp>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mp .sb{color:#fff;z-index:3}
+.mp .lg{position:absolute;left:50%;top:58px;width:180px;margin-left:-90px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
+.mp-c{position:absolute;left:10px;right:10px;bottom:74px;background:#222121;color:#fff;border-radius:12px;padding:15px 16px;font-size:14px;line-height:1.42;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.mp-c b{display:block;color:#F8C023;font-size:17px;margin-bottom:2px}
+.mp-t{position:absolute;left:0;right:0;bottom:0;height:62px;background:#222121;display:flex;justify-content:space-around;align-items:center;color:#fff;font-size:11px;padding-bottom:8px}
+.mp-t span{display:flex;flex-direction:column;align-items:center;gap:3px}.mp-t svg{width:20px;height:20px}
+.toast{bottom:210px}
+.tb-n{display:none}
+
+.dcap.on{position:fixed;z-index:60;top:80px;bottom:auto;left:50%;right:auto;width:min(860px,calc(100vw - 24px));margin:0 0 0 calc(min(860px,100vw - 24px) / -2);height:auto;overflow:visible}
+.dcap.on .dcap-in{height:auto;min-height:48px;padding:7px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media(max-width:700px){.osh::before{background:linear-gradient(180deg,rgba(20,24,27,.62) 0,#14181B 66%)}.ba .mk{width:34px;height:34px;font-size:17px}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="nav-in"><a class="brand" href="#" aria-label="Flightradar24"><i class="lg"></i></a><span class="sep"></span><span class="lbl">Growth audit · by Adapty</span>
+  <div class="tabs"><button class="on" data-v="over">Overview</button><button data-v="pw">Prototype</button></div>
+  <a class="demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a></div></div>
+
+<div class="view on" id="view-over">
+  <header class="hero hero-frame"><div class="hero-bg"></div><canvas class="hero-cv" id="cv" aria-hidden="true"></canvas><div class="hero-sc"></div>
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow">Growth audit · December 2026 · Prepared by Adapty</div>
+        <h1>They searched <span class="ans" id="ans"></span><br><span class="y">They get a feature list.</span></h1>
+        <p class="lead">Your UK Apple Ads reach people looking for airspace, an A321XLR or a departures board. Gold has an answer for each of them, and “Upgrade options” gives them all the same definitions. Here is your Gold screen before and after, then opened on each search. In your design, at your prices.</p>
+        <div class="cta-row"><button class="btn-w" data-open="pw">Open the prototype</button><button class="btn-o" data-walk>▶ Watch the 30-second walkthrough</button></div>
+        <p class="byline">Built from your iPhone paywall, your App Store page, your pricing page and your blog.</p>
+      </div>
+      <div class="hstage"><div class="radar"></div><div class="tcol" data-i="hero"><div class="pbox"></div></div></div>
+    </div></header>
+
+  <section class="stats"><div class="wrap">
+    <div class="stat"><b><i>★</i> 4.8</b><span>from 694K ratings on the US App Store</span></div>
+    <div class="stat"><b>1,000,000+</b><span>subscribers, says your pricing page</span></div>
+    <div class="stat"><b>~13</b><span>screens of scrolling on the Gold tab</span></div>
+    <div class="stat"><b>0</b><span>pictures of what Gold adds to the map when the screen opens</span></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap about">
+    <div>
+      <div class="kick">What this is</div>
+      <h2 class="sec-h">Your Gold screen, <b>rebuilt around the map.</b></h2>
+      <p class="sec-p">Adapty powers paywalls and subscriptions in 30,000+ apps. Nearly 500 apps build in Flow Builder, and millions of dollars pass through it monthly. We took your Gold screen, kept what is yours and changed what it opens on.</p>
+      <div class="flowp">
+        <div class="k2">On the screen today</div>
+        <div><i>1</i><span><b>Free, Silver and Gold tabs.</b> Three plans, one tap apart, in your own colours. Kept.</span></div>
+        <div><i>2</i><span><b>Five feature names in blue.</b> “ATC boundaries”, “More flight details”. They look like links and show nothing.</span></div>
+        <div><i>3</i><span><b>A long list of definitions.</b> The first one is “Ads removed”, which Silver also has.</span></div>
+        <div><i>4</i><span><b>A docked card with a green button.</b> The trial, the price and “Cancel anytime” are all there. Kept.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="note"><h4><i>1</i>Your design, not ours</h4><p>The map header, the red, grey and yellow tabs, the green button and the docked card are yours. Every picture inside the phone comes from your blog or your App Store page.</p></div>
+      <div class="note"><h4><i>2</i>Your prices, as published</h4><p>Gold at $39.99 a year with the 7-day trial, exactly as on your screen. The UK phones use your UK App Store prices: £33.99 a year, £5.99 a month. No new discount and no timer.</p></div>
+      <div class="note"><h4><i>3</i>You may have tested some of this</h4><p>We only see the screen, not your test history. If one of these already ran, tell us how it went and we’ll swap it for the next one.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0" id="before-after"><div class="wrap">
+    <div class="kick">Before and after</div>
+    <h2 class="sec-h">Five changes to the Gold screen, <b>in the order we’d test them.</b></h2>
+    <p class="sec-p">On the left is your screen as captured: scroll it. On the right is the rebuild: drag the map, switch layers, change plan. Click a number to find it on both.</p>
+    <div class="ba">
+      <div class="ba-st">
+        <div class="ba-pair">
+          <div class="ba-col"><div class="ba-h"><i>Before</i>Your Gold screen</div><div class="tcol" data-i="bf"><div class="pbox"></div></div></div>
+          <div class="ba-col"><div class="ba-h"><i class="a">After</i>Same plan, same price</div><div class="tcol" data-i="af"><div class="pbox"></div></div></div>
+        </div>
+        <div class="ba-sw" id="basw"></div>
+      </div>
+      <div><div class="ba-li" id="list"></div>
+      <div class="small"><b>One small fix while you’re in there.</b> “Sessions (3)” says an account works on “3 or 4 units depending on subscription level”, then shows 3 for Silver and 3 for Gold. The 4 belongs to Business, which isn’t on this screen. Say “3 devices” and the question goes away.</div></div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">Your Apple Ads</div>
+    <h2 class="sec-h">Three searches you pay for in the UK. <b>Three different reasons to want Gold.</b></h2>
+    <p class="sec-p">The search term is the clearest thing anyone tells you before they install. These are the terms your ad showed on from June to December 2026, grouped by what the person wants.</p>
+    <div class="entries" id="entries"></div>
+    <div class="kw">
+      <div class="kwc"><h4>How often your ad was the one they saw</h4><p>Share of the ad slot per search term, UK App Store, 1 June to 15 December 2026.</p><div id="bars"></div></div>
+      <div class="kwc"><h4>Terms to switch off first</h4><p>Your ad also showed on searches that have nothing to do with planes. Add them as negative keywords, then move that budget to aircraft types, where you already take up to half the slot.</p>
+        <div class="chipx"><span>techradar.com</span><span>undra:tone</span><span>radarbot.com</span><span>freedar</span><span>inradar</span></div>
+        <h4 style="margin-top:24px">How the paywall knows</h4><p>Apple passes the keyword with the install. Adapty reads it at first open and picks the matching version of this one paywall. No quiz, no extra screen. Everyone else gets the default.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">Potential outcome</div>
+    <h2 class="sec-h">What it could be worth.</h2>
+    <div class="outc">
+      <div class="osh"><div class="k">Run together</div><h3>Gold shown on the map, opened on their search, with the saving on the card</h3>
+        <div class="nums"><div><b>+15–20%</b><span>trial starts</span></div><div><b>+10–15%</b><span>ARPU</span></div></div>
+        <p class="cap">The range of the strongest single change for each number, not all five added up. Each one runs as its own test against today’s screen.</p></div>
+      <div class="dos">
+        <div class="do"><div class="k">Do this week</div><h4>Put the picture and both plans on the screen</h4><p>The before-and-after map and the two plan buttons work for everyone, whatever they searched. They use images and prices you already publish.</p></div>
+        <div class="do"><div class="k">Then</div><h4>Open it on “airspace” and “a321xlr”</h4><p>Those are the two terms where your ad already wins the slot most often. One paywall, two more versions of its top half.</p></div>
+        <div class="do"><div class="k">And measure</div><h4>Revenue per keyword, not installs per keyword</h4><p>Adapty reports trial starts, trial-to-paid and revenue for each term and each paywall version, so you can see which search is worth a higher bid.</p></div>
+      </div>
+    </div>
+    <div class="endcta"><button class="btn-k" data-open="pw">Open the prototype</button><a class="btn-l" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a></div>
+    <p class="foot">Impact ranges are Adapty’s expected effect from teardowns and A/B tests across subscription apps, not measured lift for Flightradar24. The “before” screen is your own app, captured in December 2026; its length is estimated from the scroll bar (the bar moves 66 px of 1,053 while the page moves 882 px). $39.99 a year, the 7-day trial and “Save 52%” are from that screen. The monthly price of $6.99 follows from it: $39.99 ÷ (12 × $6.99) = 47.7%, so 52% less. UK prices are from your UK App Store in-app purchase list: Gold £33.99 a year and £5.99 a month (£33.99 ÷ £71.88 = 47.3%, so 52% less), Silver £13.99 and £2.99. Silver in the US: $17.99 and $2.99. The store lists more than one price for some plans; we used one of each. Plan limits (7, 90 and 365 days of history; 12, 36 and 48 hours of departures; 1, 10 and 25 alerts; 3 sessions of 3D) are from your pricing page and your paywall. Ratings: 4.8 from 694,561 in the US and 4.8 from 386,260 in the UK, December 2026. 1,000,000+ subscribers and 60+ premium features: flightradar24.com/premium. Search terms and share of the ad slot: AppMagic, Apple Ads, UK, 1 June to 15 December 2026; from 15 November to 15 December the share was 13% on “airspace” and 43% on “a321xlr”, and “departures” did not appear. Reviews are verbatim from the UK App Store, some cut to one sentence: SP135BJ (June 2025), 90’sHondaCivicLover (October 2025), RiotWeek (April 2020), Nitwit63 (August 2026). Map images, the BA470 track and the A321XLR photo (Airbus) are from the Flightradar24 blog; the departures board is from your App Store screenshots. Not affiliated with Flightradar24 AB.</p>
+  </div></section>
+</div>
+
+<div class="view" id="view-pw"><div class="wrap pwv">
+  <div class="kick">Prototype</div>
+  <h1>Three searches. <b>Three reasons for Gold.</b></h1>
+  <p class="sub">Three people tap your ad in the UK App Store. Move all three phones with the steps, or use each one on its own: drag the map, switch layers, try Silver, close it.</p>
+  <div class="tools">
+    <div class="seg" id="theme"><button class="on" data-th="light">Light</button><button data-th="dark">Dark</button></div>
+    <div class="seg" id="store"><button class="on" data-sto="gb">£ UK</button><button data-sto="us">$ US</button></div>
+    <button class="wt" id="wt" data-walk>▶ 30-second walkthrough</button>
+  </div>
+  <div class="steps" id="steps"><button class="td" data-st="today">Today</button><button data-st="ad">1 · The search</button><button data-st="pw" class="on">2 · Gold, rebuilt</button><button data-st="plans">3 · Both plans</button><button data-st="closed">4 · After the X</button></div>
+  <p class="stcap" id="stcap"></p>
+  <div class="dcap" id="dcap"><div class="dcap-in"><span class="pr"><i id="dpr"></i></span><span id="dtx"></span></div></div>
+  <div class="trio" id="trio"></div>
+  <div class="ideas" id="ideas"></div>
+  <div class="qr"><img class="code" src="img/qr.svg" alt="QR code to this prototype"><div><h3>Try it on your phone</h3><p>Scan it, swipe between the three searches and drag the map yourself.</p></div><a class="demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a></div>
+</div></div>
+<script>
+var $=function(s,r){ return (r||document).querySelector(s); }, $$=function(s,r){ return [].slice.call((r||document).querySelectorAll(s)); };
+function SV(d,w,f){ return '<svg viewBox="0 0 24 24" fill="'+(f||'none')+'" stroke="currentColor" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+var MAG=SV('<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',2.6), XI=SV('<path d="M5 5l14 14M19 5L5 19"/>',2.2), BK=SV('<path d="M15 4l-8 8 8 8"/>',2.6), CK=SV('<path d="M4.5 12.5l5 5L19.5 7"/>',3), DN=SV('<path d="M6 9l6 6 6-6"/>',2.4);
+var G={theme:'light',sto:'gb',step:'pw'};
+var PRICE={ us:{gy:'$39.99',gm:'$6.99',gpm:'$3.33',gs:52,sy:'$17.99',sm:'$2.99',spm:'$1.50',ss:49,z:'$0',rat:'694K'}, gb:{gy:'£33.99',gm:'£5.99',gpm:'£2.83',gs:52,sy:'£13.99',sm:'£2.99',spm:'£1.17',ss:61,z:'£0',rat:'386K'} };
+/* layers: every image is Flightradar24's own */
+var LAY={
+ atc:{n:'ATC boundaries',img:'atc.jpg',pos:'50% 18%',cap:'BA470 goes around France: controllers on strike'},
+ chart:{n:'Charts',cmp:1,cap:'Drag it. Same flights, with the airways they follow'},
+ wx:{n:'Weather',img:'wx.jpg',pos:'40% 40%',cap:'Storms over Texas, and the flights going around them'},
+ play:{n:'Playback',img:'play.jpg',pos:'10% 30%',cap:'The Atlantic at 03:02 on 21 July 2019, replayed'},
+ xlr:{n:'A321XLR',img:'xlr.jpg',pos:'50% 42%',cap:'Any A321XLR, by type or by registration'},
+ v3d:{n:'3D view',img:'v3d.jpg',pos:'50% 40%',cap:'Fly alongside in 3D, for as long as you like'},
+ board:{n:'Departures',img:'board.jpg',pos:'0 0',cap:''}
+};
+var Y='y',N='n';
+var R={ atc:['ATC boundaries',N,N,Y], ch:['Aeronautical charts',N,N,Y], oc:['Oceanic tracks',N,N,Y], wx:['Cloud and rain layers',N,N,Y], hist:['Flight history','7 days','90 days','365 days'], ads:['Ads','Yes','None','None'],
+ al:['Custom alerts','1','10','25'], d3:['3D view','3 times','No limit','No limit'], sn:['Serial number and age',N,Y,Y], ms:['Extended Mode S data',N,N,Y], dep:['Departures board','12 h','36 h','48 h'], apw:['Airport weather on map',N,Y,Y], rw:['Runway usage',N,N,Y] };
+var INT={
+ all:{q:'flightradar24',n:'Everyone else',h:'Free shows where they fly. Gold shows why.',p:'Boundaries, charts and weather for every route.',lay:['chart','atc','wx','play'],rows:['atc','ch','wx','hist','ads'],
+   rv:['Of all the flight trackers I looked at, this one seems far and away the best, and the best value if you want more than a basic app.','Nitwit63 · UK App Store']},
+ air:{q:'airspace',n:'airspace',h:'See why the plane turned.',p:'Whose airspace it is, the airway it follows and the storm it avoids. Gold draws them all on your map.',lay:['atc','chart','wx','play'],rows:['atc','ch','oc','wx','hist'],
+   rv:['It’s extremely useful for tracking flights, as well as for finding out which runways are in use at airports, both of which are very helpful to me in my work as a pilot.','SP135BJ · UK App Store']},
+ xlr:{q:'a321xlr',n:'a321xlr',h:'Follow every A321XLR.',p:'Get an alert when one heads for your airport. Replay a year of its flights. Ride along in 3D.',lay:['xlr','v3d','play','chart'],rows:['al','hist','d3','sn','ms'],
+   rv:['The fact that you can set custom filters using the aircraft icao (identification codes) is amazing.','90’sHondaCivicLover · UK App Store']},
+ dep:{q:'departures',n:'departures',h:'Know before the board does.',p:'48 hours of departures, the weather on the way and an alert for your own flight.',lay:['board','wx','play','atc'],rows:['dep','al','apw','wx','rw'],
+   rv:['This means I can tell if it’s delayed before I get to the airport and hours before airport information boards display information.','RiotWeek · UK App Store']}
+};
+var PH=[{k:'air',ring:'#E5484D',lab:['Wants to know who controls the sky','Opens on the boundaries. Only Gold has them.']},{k:'xlr',ring:'#327DB6',lab:['Has one aircraft in mind','Opens on that aircraft, with alerts and a year of history.']},{k:'dep',ring:'#F8C023',lab:['Has a flight to catch','Opens on the board. Silver is one tab away if it is enough.']}];
+var TCAP={ today:'<b>Today.</b> Your Gold screen, as captured. Whatever they searched, it opens on the same five feature names.', ad:'<b>Step 1. The search.</b> Your ad answers three different questions. Tap Get to see what each one opens.', pw:'<b>Step 2. Proposed:</b> the map, the headline, the table and the review follow the search. Tabs, colours, button and docked card are yours.', plans:'<b>Step 3. Proposed:</b> yearly and monthly side by side. Monthly is picked here, so you can see what the saving looks like from there.', closed:'<b>Step 4.</b> The X goes straight to the map. No second paywall.' };
+var COL={ bf:{scr:'today',sto:'us'}, af:{k:'all',sto:'us'}, hero:{k:'air',sto:'gb'} }; PH.forEach(function(p,i){ COL[i]={}; });
+function init(i,k){ var c=COL[i]; c.k=k||c.k||PH[i].k; c.tab='g'; c.pl='y'; c.l=0; c.more=false; c.intro=true; c.scr='pw'; return c; }
+[0,1,2,'af','hero'].forEach(function(i){ init(i); });
+function pr(i){ return PRICE[COL[i].sto||G.sto]; }
+function dt(d){ var x=new Date(Date.now()+d*864e5); return x.toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
+var SIG='<span class="ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="21" height="11" rx="3" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="1.8" fill="currentColor" stroke="none"/><path d="M23.5 4v4" stroke-width="1.6"/></svg></span>';
+function sb(){ return '<div class="sb"><span>15:12</span><i class="isl"></i>'+SIG+'</div>'; }
+function mk(n,st){ return '<i class="mk" data-mk="'+n+'" style="'+st+'">'+n+'</i>'; }
+function cell(v,c){ return '<span class="'+(c?'c':'')+'">'+(v===Y?CK:v===N?'<i class="n" style="font-style:normal">–</i>':esc(v))+'</span>'; }
+function scrToday(i){ var p=pr(i);
+  return '<img class="td-top" src="img/today-top.jpg" alt="Upgrade options: Free, Silver and Gold tabs"><div class="scr-body"><div class="td-b"><img src="img/today-body.jpg" alt="Today’s Gold tab: five feature names, then a list of definitions">'+mk(1,'left:34px;top:11px')+mk(2,'left:34px;top:108px')+mk(3,'left:34px;top:249px')+'</div><div class="td-more">The definitions go on from here, for about ten more screens.</div></div>'+
+   '<div class="scr-foot td-f"><div class="td-c">'+mk(4,'right:3px;bottom:3px')+mk(5,'left:12px;top:9px')+'<svg viewBox="0 0 18 19"><path d="M0 0h18v15l-9 4-9-4z" fill="#78C07F"/><path d="M9 4l1.6 3.3 3.6.5-2.6 2.5.6 3.6L9 12.2l-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#fff"/></svg><b>Annual Gold subscription</b><b>7-day trial, then billed at '+(p===PRICE.us?'39,99 US$':p.gy)+'/year</b><button class="fr-cta" data-act="buy">Try free and subscribe</button><p>No commitment. Cancel anytime.</p><p><em>Save 52%</em> compared to <u>monthly subscription</u></p></div><div class="td-d"><i></i><i></i><i></i></div></div>'; }
+function hero(i){ var c=COL[i],T=INT[c.k], L=c.tab==='g'?T.lay:c.tab==='s'?['play']:null;
+  if(c.tab==='f') return '<div class="fr-hero" data-hl="hero"><img src="img/chart0.jpg" alt=""><div class="fr-cap" style="bottom:12px">Free: every flight, live. No boundaries, charts or weather layers.</div></div>';
+  var k=L[c.l]||L[0], o=LAY[k], multi=L.length>1;
+  return '<div class="fr-hero" data-hl="hero">'+(o.cmp?'<div class="fr-cmp'+(c.intro?' intro':'')+'" data-cmp style="'+(c.sl&&!c.intro?'--p:'+c.sl+'%':'')+'"><img src="img/chart0.jpg" alt="The map on Free"><img class="g" src="img/chart1.jpg" alt="The same map with Gold charts"><i class="h"></i><span class="lf">Free</span><span class="rg">Gold</span></div>':'<img src="img/'+o.img+'" alt="'+esc(o.cap||o.n)+'" style="object-position:'+o.pos+'">')+
+   (o.cap?'<div class="fr-cap"'+(multi?'':' style="bottom:12px"')+'>'+esc(o.cap)+'</div>':'')+(multi?'<div class="fr-lay">'+L.map(function(x,n){ return '<button class="'+(n===c.l?'on':'')+'" data-act="lay" data-n="'+n+'">'+LAY[x].n+'</button>'; }).join('')+'</div>':'')+mk(2,'left:12px;top:'+(o.cmp?'44px':'12px'))+'</div>'; }
+var MORE='<b>Map</b>ATC boundaries, aeronautical charts, oceanic tracks, GPS jamming map, 3D view, fleet view<b>Weather</b>Cloud, total and intense precipitation, lightning, winds, icing, turbulence, volcanic eruption, AIRMETs and SIGMETs<b>Aircraft and flight</b>Serial number, age, vertical speed, squawk, Mach, true airspeed, wind and temperature<b>Airport</b>48 hours of arrivals and departures, runway usage, movements per day, runway details<b>Account</b>No ads, 3 devices, prioritized support, works on iOS, Android and web';
+function scrPW(i){ var c=COL[i],T=INT[c.k],p=pr(i),g=c.tab==='g',s=c.tab==='s',f=c.tab==='f',yr=c.pl==='y',ci=g?3:s?2:1;
+  var H=g?T.h:s?'90 days back, no ads.':'You’re on Free.', P=g?T.p:s?'More about every aircraft and 10 alerts. Charts, boundaries and weather layers stay in Gold.':'Live flights, 7 days of history, one alert, with ads.';
+  var pY=g?p.gy:p.sy, pM=g?p.gm:p.sm, pm=g?p.gpm:p.spm, sv=g?p.gs:p.ss, nm=g?'Gold':'Silver';
+  return '<div class="fr-top">'+sb()+'<div class="fr-nav"><button data-act="x" aria-label="Back">'+BK+'</button><span>Upgrade options</span><button data-act="x" data-x aria-label="Close">'+XI+'</button></div><div class="fr-tabs '+c.tab+'"><button class="'+(f?'on':'')+'" style="--t:#FD8C8C" data-act="tab" data-t="f">Free</button><button class="'+(s?'on':'')+'" style="--t:#A4A1A1" data-act="tab" data-t="s">Silver</button><button class="'+(g?'on':'')+'" style="--t:#F8C023" data-act="tab" data-t="g">Gold</button></div></div>'+
+  '<div class="scr-body">'+hero(i)+'<div class="fr-hd" data-hl="head">'+mk(1,'right:12px;top:11px')+'<h2>'+esc(H)+'</h2><p>'+esc(P)+'</p></div>'+
+  '<div class="fr-tb '+c.tab+'" data-hl="table">'+mk(3,'left:4px;top:-3px')+'<div class="fr-tr hd"><span></span>'+['Free','Silver','Gold'].map(function(x,n){ return '<span class="'+(n+1===ci?'c':'')+'">'+x+'</span>'; }).join('')+'</div>'+T.rows.map(function(r){ r=R[r]; return '<div class="fr-tr"><span>'+r[0]+'</span>'+[1,2,3].map(function(n){ return cell(r[n],n===ci); }).join('')+'</div>'; }).join('')+'</div>'+
+  '<button class="fr-all'+(c.more?' o':'')+'" data-act="more"><span>All 60+ premium features</span>'+DN+'</button>'+(c.more?'<div class="fr-more">'+MORE+'</div>':'')+
+  (f?'':'<div class="fr-trial" data-hl="trial"><div><b>Today: '+p.z+'</b>'+nm+' opens on all your devices</div><div><b>'+dt(7)+': '+(yr?pY:pM)+'</b>Cancel before then and pay nothing</div></div>')+
+  '<div class="fr-rv" data-hl="rev"><div class="s">★★★★★</div><p>“'+esc(T.rv[0])+'”</p><small>'+esc(T.rv[1])+'</small></div></div>'+
+  '<div class="scr-foot fr-foot"><div class="fr-fc"><div class="fr-pf" data-hl="proof">'+mk(5,'left:-17px;top:-19px')+'<span><i>★</i> 4.8 from '+p.rat+' ratings</span><span>1,000,000+ subscribers</span></div>'+
+  (f?'<button class="fr-cta" data-act="tab" data-t="g">See what Gold adds</button><div class="fr-nt">Both plans start with 7 days free.</div>':
+  '<div class="fr-pl" data-hl="plans" style="--pc:'+(g?'#F8C023':'#A4A1A1')+'">'+mk(4,'right:9px;top:11px')+'<button class="'+(yr?'on':'')+'" data-act="plan" data-p="y"><span class="tg" style="right:8px">Save '+sv+'%</span><b>'+pY+' a year</b>'+pm+' a month</button><button class="'+(yr?'':'on')+'" data-act="plan" data-p="m"><b>'+pM+'</b>a month</button></div>'+
+  '<button class="fr-cta" data-act="buy">Try '+nm+' free for 7 days</button><div class="fr-nt">Then '+(yr?pY+' a year':pM+' a month')+'. No commitment. Cancel anytime.</div>')+'</div></div>'; }
+function scrAd(i){ var c=COL[i],p=PRICE.gb;
+  return '<div class="as">'+sb()+'<div class="as-s"><div>'+MAG+esc(INT[c.k].q)+'</div>Cancel</div><div class="as-ad"><div class="as-h"><img src="img/icon.jpg" alt=""><span><b>Flightradar24 | Flight Tracker</b><small>Live plane &amp; flight tracker</small><small><i class="ad" style="font-style:normal">Ad</i>★★★★★ '+p.rat+'</small></span><button data-act="get">Get</button></div><div class="as-g"><img src="img/s0.jpg" alt=""><img src="img/s1.jpg" alt=""><img src="img/s2.jpg" alt=""></div></div><div class="as-k"><div><i></i><span><u></u><u></u></span></div><div><i></i><span><u></u><u></u></span></div><div><i></i><span><u></u><u></u></span></div></div></div>'; }
+var TI=[['Map',SV('<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',1.6)],['Filters',SV('<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',1.6)],['Weather',SV('<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.500A3.300 3.300 0 0 0 7 18z"/>',1.6)],['Playback',SV('<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',1.6)],['Settings',SV('<circle cx="12" cy="12" r="3.200"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2 2M16.400 16.400l2 2M18.400 5.600l-2 2M7.600 16.400l-2 2"/>',1.6)]];
+function scrMap(i,open){ var c=COL[i],T=INT[c.k],k=open&&T.lay[0]!=='board'&&T.lay[0]!=='xlr'?T.lay[0]:null,o=k&&LAY[k];
+  return '<div class="mp"><img class="bg" src="img/'+(o?(o.cmp?'chart1.jpg':o.img):'chart0.jpg')+'" style="object-position:'+(o&&!o.cmp?'45% 50%':'82% 50%')+'" alt="The live map">'+sb()+'<img class="lg" src="img/logo.svg" alt="Flightradar24"><div class="mp-c">'+(open?'<b>'+(c.tab==='s'?'Silver':'Gold')+' is on until '+dt(7)+'</b>'+(c.tab==='s'?'90 days of history and 10 alerts are ready.':c.k==='xlr'?'Next: set your first A321XLR alert.':c.k==='dep'?'Next: find your flight and turn on its alert.':'ATC boundaries are already switched on.'):'<b>Closed straight to the map</b>No second paywall. The free map works as before.')+'</div><div class="mp-t">'+TI.map(function(t,n){ return '<span'+(n?'':' style="color:#F8C023"')+'>'+t[1]+t[0]+'</span>'; }).join('')+'</div></div>'; }
+function phoneHTML(i){ var s=COL[i].scr, h=s==='today'?scrToday(i):s==='ad'?scrAd(i):s==='closed'?scrMap(i):s==='open'?scrMap(i,1):scrPW(i);
+  var dk=G.theme==='dark'&&typeof i==='number'&&s!=='today'; return '<div class="phone'+(dk?' dk':'')+'"><section class="scr" data-s="'+s+'">'+h+'<div class="toast"></div></section></div>'; }
+function colEl(i){ return $('.tcol[data-i="'+i+'"]'); }
+function drawCol(i,keep){ var col=colEl(i); if(!col) return; var box=$('.pbox',col), ph=$('.phone',box), b=$('.scr-body',box), ly=$('.fr-lay',box), y=b?b.scrollTop:0, x=ly?ly.scrollLeft:0;
+  var t=document.createElement('div'); t.innerHTML=phoneHTML(i); if(ph) box.replaceChild(t.firstChild,ph); else box.insertBefore(t.firstChild,box.firstChild);
+  if(keep){ b=$('.scr-body',box); if(b) b.scrollTop=y; } ly=$('.fr-lay',box); if(ly){ ly.scrollLeft=x; var on=$('.on',ly); if(on&&on.offsetLeft+on.offsetWidth>x+ly.clientWidth) ly.scrollLeft=on.offsetLeft-80; else if(on&&on.offsetLeft<x) ly.scrollLeft=on.offsetLeft-12; }
+  COL[i].intro=false; var pl=$('.apill',col); if(pl) pl.innerHTML=MAG+'<span class="tx">Apple Ads · “'+esc(INT[COL[i].k].q)+'”</span>'; var s=$('select',col); if(s) s.value=COL[i].k; }
+function opts(){ return ['air','xlr','dep','all'].map(function(k){ return '<option value="'+k+'">'+(k==='all'?'flightradar24 (everyone else)':INT[k].q)+'</option>'; }).join(''); }
+function renderTrio(){ $('#trio').innerHTML=PH.map(function(p,i){ return '<div class="tcol" data-i="'+i+'" style="--ring:'+p.ring+'"><div class="apill"></div><div class="pbox"><i class="finger"></i></div><div class="tlab"><b>'+p.lab[0]+'</b><span>'+p.lab[1]+'</span></div><div class="ansf"><label>They searched for<select data-sel="'+i+'">'+opts()+'</select></label></div></div>'; }).join(''); PH.forEach(function(p,i){ drawCol(i); }); }
+document.addEventListener('change',function(e){ var s=e.target.closest('[data-sel]'); if(!s) return; var i=+s.dataset.sel; init(i,s.value); drawCol(i); pulse1(i,'head'); pulse1(i,'hero'); });
+
+function paintSteps(){ $$('#steps button').forEach(function(b){ b.classList.toggle('on',b.dataset.st===G.step); }); $('#stcap').innerHTML=TCAP[G.step]; $$('#trio .tcol').forEach(function(t){ t.classList.toggle('ring',G.step!=='today'); }); }
+function setStep(st,quiet){ G.step=st; PH.forEach(function(p,i){ init(i); var c=COL[i]; c.scr=st==='plans'?'pw':st; if(st==='plans') c.pl='m'; drawCol(i); }); paintSteps();
+  if(!quiet){ if(st==='pw') setTimeout(function(){ pulseAll('head'); },60); if(st==='plans') setTimeout(function(){ pulseAll('plans'); },60); } }
+function toast(i,m){ var e=$('.toast',colEl(i)); if(!e) return; e.textContent=m; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(function(){ e.classList.remove('show'); },2000); }
+document.addEventListener('click',function(e){ var t=e.target.closest('[data-act]'); if(!t) return; var col=t.closest('.tcol'); if(!col) return; var i=col.dataset.i; if(/^\d$/.test(i)) i=+i; var c=COL[i],a=t.dataset.act; if(i==='hero') HR.hold();
+  if(a==='tab'){ c.tab=t.dataset.t; c.l=0; drawCol(i); }
+  else if(a==='lay'){ c.l=+t.dataset.n; c.intro=true; drawCol(i,true); }
+  else if(a==='plan'){ c.pl=t.dataset.p; drawCol(i,true); }
+  else if(a==='more'){ c.more=!c.more; drawCol(i,true); }
+  else if(a==='get'){ init(i); drawCol(i); }
+  else if(a==='x'){ c.scr='closed'; drawCol(i); if(i==='af'||i==='hero') setTimeout(function(){ if(c.scr==='closed'){ init(i); drawCol(i); } },2600); }
+  else if(a==='buy'){ toast(i,'Apple’s purchase sheet opens here'); if(c.scr==='today') return; clearTimeout(c.bt); c.bt=setTimeout(function(){ if(c.scr!=='pw') return; c.scr='open'; drawCol(i); if(i==='af'||i==='hero') setTimeout(function(){ if(c.scr==='open'){ init(i); drawCol(i); } },3000); },1300); } });
+/* drag the free / gold map */
+(function(){ var d=null; function mv(e){ if(!d) return; var r=d.el.getBoundingClientRect(), p=Math.max(4,Math.min(96,(e.clientX-r.left)/r.width*100)); d.el.classList.remove('intro'); d.el.style.setProperty('--p',p+'%'); COL[d.i].sl=p; }
+ document.addEventListener('pointerdown',function(e){ var c=e.target.closest('[data-cmp]'); if(!c) return; d={el:c,i:c.closest('.tcol').dataset.i}; mv(e); }); addEventListener('pointermove',mv); addEventListener('pointerup',function(){ d=null; }); addEventListener('pointercancel',function(){ d=null; }); })();
+function pulseEl(el){ if(!el) return; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
+function into(i,h){ var col=colEl(i), el=$('[data-hl="'+h+'"]',col), b=$('.scr-body',col); if(!el||!b||!b.contains(el)) return; var sc=b.getBoundingClientRect().height/b.clientHeight||1, r=el.getBoundingClientRect(), q=b.getBoundingClientRect(); if(r.top<q.top) b.scrollTop+=(r.top-q.top)/sc-10; else if(r.bottom>q.bottom) b.scrollTop+=(r.bottom-q.bottom)/sc+10; }
+function pulse1(i,h){ into(i,h); $$('[data-hl="'+h+'"]',colEl(i)).forEach(pulseEl); }
+function pulseAll(h){ PH.forEach(function(p,i){ pulse1(i,h); }); }
+function fit(){ var w=document.documentElement.clientWidth||innerWidth; var sc=w>=1240?.86:w>=900?(w-160)/(3*390):(w-48)/390; $('#trio').style.setProperty('--sc',Math.min(.86,Math.max(.42,sc)).toFixed(3)); if(w<700) $('.ba-st').style.setProperty('--sc',((w-44)/2/390).toFixed(3)); else $('.ba-st').style.removeProperty('--sc'); }
+
+/* ===== the five ideas ===== */
+var IDEAS=[
+ {t:'Open on what they searched for',b:'“Everything in Silver +”, for a pilot, a spotter and someone late for a flight.',a:'Someone who searched “airspace” reads “See why the plane turned.” The map, the table and the review change with it.',p:'“Everything in Silver +” greets a pilot, a plane spotter and someone late for a flight. Let the Apple Ads keyword pick the top half: “See why the plane turned.” for airspace, “Follow every A321XLR.” for a321xlr, “Know before the board does.” for departures.',o:'CR +15–20%',u:'expected · test first',st:'pw',hl:['head','hero'],kept:'Kept: one Gold plan, one price, one screen. Only the opening changes.'},
+ {t:'Show Gold on the map',b:'Five feature names in blue text. No picture of any of them.',a:'One map, half Free and half Gold. Drag it and the airways appear. Four buttons switch between your real layers.',p:'“ATC boundaries” means little until you see red lines bend a flight around France. Put your own map at the top, with buttons for the layers Gold adds. On Charts, they drag a line between Free and Gold and watch the airways appear.',o:'CR +5–10%',u:'expected · ARPU +2–5%',st:'pw',hl:['hero'],lay:'chart',kept:'Kept: your maps and your captions’ stories. All of them are already on your blog.'},
+ {t:'Turn the definitions into five rows',b:'About 13 screens of text. The first entry, “Ads removed”, is in Silver too.',a:'Five rows, Free against Silver against Gold, chosen for that search. The full list is one tap below.',p:'The Gold tab explains every feature in a paragraph, about 13 screens of them, and starts with “Ads removed”, which Silver has too. Five rows settle it: 7 days, 90 days, 365 days. Everything else opens under “All 60+ premium features”.',o:'CR +10–20%',u:'expected · ARPU +3–8%',st:'pw',hl:['table'],kept:'Kept: the Free, Silver and Gold tabs. Tap Silver and its column lights up.'},
+ {t:'Put both plans and the trial dates on screen',b:'Monthly is a link under the button, with no price. “Save 52%” has nothing to compare with.',a:'$39.99 a year next to $6.99 a month, so 52% makes sense. Below the table: what is free today and the day they first pay.',p:'“Save 52% compared to monthly” asks people to trust a price they can’t see. Show yearly and monthly side by side in your docked card, with yearly picked. Then show the trial as two dates: nothing today, the first payment on day 7.',o:'CR +5–15%',u:'expected · ARPU +10–15%',st:'plans',hl:['plans','trial'],kept:'Kept: both prices, the 7-day trial, the green button and “No commitment. Cancel anytime.”'},
+ {t:'Say how many people already pay',b:'No rating, no reviews and no subscriber count next to the button.',a:'“4.8 from 694K ratings” and “1,000,000+ subscribers” above the plans, and one review from someone like them.',p:'Your pricing page says 1,000,000+ subscribers and your app has a 4.8. The paywall mentions neither. Put both in the docked card, right above the plans, and add one real review from the same kind of user.',o:'CR +10–15%',u:'expected · ARPU +2–5%',st:'pw',hl:['proof','rev'],kept:'Kept: the reviews, word for word, with their names.'}
+];
+function row(d,s){ return '<div class="row"><span class="out">'+d.o+' <small>'+d.u+'</small></span><span class="see">'+s+'</span></div>'; }
+$('#ideas').innerHTML=IDEAS.map(function(d,i){ return '<div class="idea" role="button" tabindex="0" data-idea="'+i+'"><div class="n">Idea '+(i+1)+' of 5</div><h3>'+d.t+'</h3><p>'+d.p+'</p>'+row(d,'Show me on the phones →')+'<div class="kept">'+d.kept+'</div></div>'; }).join('');
+$('#list').innerHTML=IDEAS.map(function(d,i){ return '<div class="bi" role="button" tabindex="0" data-bi="'+i+'"><span class="nn">'+(i+1)+'</span><div><h3>'+d.t+'</h3><dl><dt>Before</dt><dd>'+d.b+'</dd><dt>After</dt><dd>'+d.a+'</dd></dl><div class="row"><span class="out">'+d.o+' <small>'+d.u+'</small></span><button class="see" data-idea="'+i+'">See it per search →</button></div></div></div>'; }).join('');
+function swPaint(){ $('#basw').innerHTML='<span>Show the “after” for:</span>'+['all','air','xlr','dep'].map(function(k){ return '<button class="'+(COL.af.k===k?'on':'')+'" data-ak="'+k+'">'+(k==='all'?'Everyone':'“'+INT[k].q+'”')+'</button>'; }).join(''); }
+function setAf(k){ init('af',k); drawCol('af'); swPaint(); }
+document.addEventListener('click',function(e){ var s=e.target.closest('[data-ak]'); if(s){ setAf(s.dataset.ak); pulse1('af','head'); return; }
+  var b=e.target.closest('[data-bi]'); if(!b||e.target.closest('[data-idea]')) return; var n=+b.dataset.bi,d=IDEAS[n]; $$('.bi').forEach(function(x){ x.classList.toggle('on',x===b); });
+  if(n===0&&COL.af.k==='all') setAf('air'); if(n===1){ var c=COL.af; c.l=INT[c.k].lay.indexOf('chart'); c.tab='g'; c.scr='pw'; c.intro=true; drawCol('af'); } if(COL.af.scr!=='pw'||COL.af.tab!=='g') setAf(COL.af.k);
+  d.hl.slice().reverse().forEach(function(h){ pulse1('af',h); }); var bb=$('.scr-body',colEl('bf')); if(bb) bb.scrollTop=n===2?170:0;
+  $$('.ba .mk').forEach(function(m){ m.classList.remove('hot'); if(m.dataset.mk==n+1){ void m.offsetWidth; m.classList.add('hot'); } });
+  if(innerWidth<=1120) $('.ba-st').scrollIntoView({block:'start',behavior:'smooth'}); });
+/* searches on the overview */
+$('#entries').innerHTML=[
+ {i:0,k:'air',img:'atc.jpg',pos:'40% 20%',s:'64%',w:64,m:'of the ad slot on “airspace”. Nobody shows up more often.',want:'Who controls which piece of sky, and why flights bend around it',today:'“ATC boundaries” is the fourth blue line, with no picture',reb:'Opens on BA470 flying around French airspace'},
+ {i:1,k:'xlr',img:'xlr.jpg',pos:'50% 45%',s:'51%',w:51,m:'of the ad slot on “a321xlr”, and 22–44% on A320, A330neo and A300.',want:'One aircraft type: where it flies, how it looks, which ones are up now',today:'“More flight details”. The aircraft never comes up',reb:'Opens on the A321XLR, with alerts, 3D and a year of history'},
+ {i:2,k:'dep',img:'board.jpg',pos:'0 0',s:'3%',w:3,m:'of the ad slot on “departures”. Flighty takes 96%.',want:'Whether their own flight is on time',today:'“Arrivals & departures (48 hours)” sits several screens down',reb:'Opens on the board: 48 hours, weather and a flight alert'}
+].map(function(E){ var T=INT[E.k]; return '<div class="ent" role="button" tabindex="0" data-phone="'+E.i+'"><div class="pv"><img class="bgp" src="img/'+E.img+'" style="object-position:'+E.pos+'" alt=""><span class="q">'+MAG+T.q+'</span><b>'+T.h+'</b></div><div class="share"><b>'+E.s+'</b><span>'+E.m+'</span><div class="br"><i style="width:'+E.w+'%"></i></div></div><dl><dt>They want</dt><dd>'+E.want+'</dd><dt>Today</dt><dd>'+E.today+'</dd><dt>Rebuilt</dt><dd>'+E.reb+'</dd></dl><u style="margin-top:auto">Open this paywall</u></div>'; }).join('');
+$('#bars').innerHTML=[['Airspace and charts',[['airspace',64],['aeronautica',35],['aeronautical',7]]],['One aircraft type',[['a321xlr',51],['a300',44],['a330neo',25],['a320',22],['b747',12]]],['A flight to catch',[['departures',3],['departure',3]]]].map(function(g){ return '<div class="kr h"><span style="grid-column:1/-1">'+g[0]+'</span></div>'+g[1].map(function(r){ return '<div class="kr"><span>'+r[0]+'</span><span class="b"><i style="width:'+(r[1]/64*100)+'%"></i></span><em>'+r[1]+'%</em></div>'; }).join(''); }).join('');
+
+function toTrio(){ var y=$('#trio').getBoundingClientRect().top+scrollY-(walk.on?(innerWidth>600?142:136):84); window.scrollTo({top:Math.max(0,y),behavior:'instant'}); }
+document.addEventListener('click',function(e){ var c=e.target.closest('[data-idea]'); if(!c) return; var d=IDEAS[+c.dataset.idea]; stopWalk(); showView('pw'); setStep(d.st,true); if(d.lay) PH.forEach(function(p,i){ var n=INT[COL[i].k].lay.indexOf(d.lay); if(n>-1){ COL[i].l=n; COL[i].intro=true; drawCol(i); } }); setTimeout(function(){ toTrio(); d.hl.slice().reverse().forEach(pulseAll); },90); });
+document.addEventListener('click',function(e){ var c=e.target.closest('[data-phone]'); if(!c) return; var i=+c.dataset.phone; stopWalk(); showView('pw'); init(i,PH[i].k); setStep('pw',true); setTimeout(function(){ toTrio(); if(innerWidth<900) $('#trio').scrollLeft=colEl(i).offsetLeft-24; var p=$('.phone',colEl(i)); p.classList.add('pulse'); },90); });
+function showView(v){ $$('.view').forEach(function(x){ x.classList.remove('on'); }); $('#view-'+v).classList.add('on'); $$('.tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v); }); if(v!=='pw') stopWalk();
+  var q=new URLSearchParams(location.search); q.delete('open'); q.delete('step'); if(v==='pw') q.set('view','proto'); else q.delete('view'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')); window.scrollTo({top:0,behavior:'instant'}); fit(); }
+$$('.tabs button').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.v); }); });
+$$('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.open); }); });
+$('.brand').addEventListener('click',function(e){ e.preventDefault(); showView('over'); });
+$$('#steps button').forEach(function(b){ b.addEventListener('click',function(){ stopWalk(); setStep(b.dataset.st); }); });
+function seg(id,fn){ $$('#'+id+' button').forEach(function(b){ b.addEventListener('click',function(){ $$('#'+id+' button').forEach(function(x){ x.classList.toggle('on',x===b); }); fn(b); PH.forEach(function(p,i){ drawCol(i,true); }); }); }); }
+seg('theme',function(b){ G.theme=b.dataset.th; }); seg('store',function(b){ G.sto=b.dataset.sto; });
+document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){ e.preventDefault(); e.target.click(); } });
+
+/* ===== 30-second walkthrough ===== */
+var walk={on:false,tok:0};
+function wait(ms,tk){ return new Promise(function(res,rej){ setTimeout(function(){ tk===walk.tok?res():rej('stop'); },ms); }); }
+function cap(t,p){ $('#dtx').textContent=t; $('#dpr').style.width=p+'%'; }
+async function tap(i,sel,tk){ var box=$('.pbox',colEl(i)), el=$(sel,box), f=$('.finger',box); if(!el) return; var b=box.getBoundingClientRect(), r=el.getBoundingClientRect(); f.classList.add('on'); f.style.left=(r.left-b.left+r.width/2)+'px'; f.style.top=(r.top-b.top+r.height/2)+'px'; await wait(380,tk); f.classList.add('press'); await wait(120,tk); f.classList.remove('press'); el.click(); await wait(160,tk); }
+async function tapAll(sel,tk){ if(innerWidth>=900) [0,2].forEach(function(i){ setTimeout(function(){ if(tk===walk.tok){ var e=$(sel,colEl(i)); e&&e.click(); } },520); }); await tap(1,sel,tk); }
+async function startWalk(){ stopWalk(); var tk=++walk.tok; walk.on=true; showView('pw'); $('#dcap').classList.add('on'); $('#wt').classList.add('on'); $('#wt').textContent='■ Stop walkthrough'; var t0=performance.now();
+  PH.forEach(function(p,i){ COL[i].k=p.k; });
+  try{ setStep('today',true); await wait(60,tk); toTrio(); if(innerWidth<900) $('#trio').scrollLeft=colEl(1).offsetLeft-24;
+    cap('Today: five feature names and a long list, whatever they searched.',8); await wait(2700,tk);
+    setStep('ad',true); cap('Three people tap your ad: airspace, a321xlr, departures.',20); await wait(2100,tk); await tapAll('[data-act=get]',tk);
+    cap('Each search opens its own Gold. Same plan, same price.',36); pulseAll('head'); await wait(3000,tk);
+    cap('The layers are buttons. Here is the map with charts, half Free and half Gold.',50); await tapAll('[data-act=lay]:nth-child(4)',tk); [0].forEach(function(i){ var c=COL[i]; c.l=1; c.intro=true; drawCol(i); }); await wait(2900,tk);
+    cap('Five rows instead of thirteen screens, picked for that search.',64); pulseAll('table'); await wait(2500,tk);
+    cap('Monthly next to yearly, so “Save 52%” means something.',78); await tapAll('[data-p=m]',tk); await wait(1300,tk); await tapAll('[data-p=y]',tk); pulseAll('plans'); await wait(1500,tk);
+    cap('4.8 stars and 1,000,000+ subscribers, right above the button.',90); pulseAll('proof'); await wait(2200,tk);
+    cap('The X closes straight to the map. No second paywall.',100); await tapAll('[data-x]',tk); await wait(2300,tk);
+    console.log('walkthrough ms',Math.round(performance.now()-t0)); stopWalk(); setStep('pw',true);
+  }catch(e){ if(e!=='stop') console.error(e); } }
+function stopWalk(){ if(!walk.on) return; walk.on=false; walk.tok++; $('#dcap').classList.remove('on'); $('#wt').classList.remove('on'); $('#wt').textContent='▶ 30-second walkthrough'; $$('.finger').forEach(function(f){ f.classList.remove('on','press'); }); }
+$$('[data-walk]').forEach(function(b){ b.addEventListener('click',function(){ if(walk.on){ stopWalk(); return; } startWalk(); }); });
+document.addEventListener('pointerdown',function(e){ if(!walk.on||!e.isTrusted||e.target.closest('#wt')) return; if(e.target.closest('#trio,#steps,.tools,.nav')) stopWalk(); },true);
+
+/* ===== hero: the search and the phone change together ===== */
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var HR={t:0,held:false,hold:function(){ HR.held=true; },set:function(k){ var a=$('#ans'); a.classList.add('out'); setTimeout(function(){ a.innerHTML=MAG+INT[k].q; a.classList.remove('out'); },a.innerHTML?230:0); init('hero',k); drawCol('hero'); }};
+HR.set('air'); if(!RM) setInterval(function(){ if(HR.held||document.hidden||!$('#view-over').classList.contains('on')||scrollY>900) return; HR.t++; HR.set(['air','xlr','dep'][HR.t%3]); },3800);
+/* live traffic over your chart of the world */
+(function(){ var cv=$('#cv'),x=cv.getContext('2d'),W,H,D=Math.min(2,devicePixelRatio||1),P=[]; var pl=new Path2D('M0-9c.9 0 1.500 1.100 1.500 2.600v3.600L9.500 2v2l-8-2.300v4.600l2.300 1.800v1.500L0 8.600l-3.800 1v-1.500L-1.500 6.300V1.700L-9.500 4V2l8-4.800v-3.600C-1.500-7.900-.9-9 0-9z');
+ function sz(){ W=cv.clientWidth; H=cv.clientHeight; cv.width=W*D; cv.height=H*D; }
+ function mkp(any){ var a=Math.random()*Math.PI*2,l=Math.random()<.5; var p={x:any?Math.random()*W:(l?-20:W+20),y:Math.random()*H,v:.18+Math.random()*.3,s:.62+Math.random()*.5,c:(Math.random()-.5)*.0009}; p.a=any?a:(l?0:Math.PI)+(Math.random()-.5)*.9; return p; }
+ function fr(){ if(!$('#view-over').classList.contains('on')||document.hidden||scrollY>H+80){ setTimeout(function(){ requestAnimationFrame(fr); },300); return; } if(cv.clientWidth!==W||cv.clientHeight!==H) sz(); x.setTransform(D,0,0,D,0,0); x.clearRect(0,0,W,H);
+  P.forEach(function(p,i){ p.a+=p.c; p.x+=Math.cos(p.a)*p.v; p.y+=Math.sin(p.a)*p.v; if(p.x<-30||p.x>W+30||p.y<-30||p.y>H+30) P[i]=mkp(); x.save(); x.translate(p.x,p.y); x.rotate(p.a+Math.PI/2); x.scale(p.s,p.s); x.fillStyle='#F8C023'; x.strokeStyle='rgba(0,0,0,.75)'; x.lineWidth=1.4; x.stroke(pl); x.fill(pl); x.restore(); }); if(!RM) requestAnimationFrame(fr); }
+ sz(); for(var i=0;i<(innerWidth<800?34:90);i++) P.push(mkp(true)); fr(); })();
+
+renderTrio(); drawCol('bf'); drawCol('af'); swPaint(); fit(); paintSteps(); addEventListener('resize',fit); addEventListener('load',fit);
+(function(){ var q=new URLSearchParams(location.search), st=q.get('step'); if(q.get('view')==='proto'||q.get('open')==='proto') showView('pw'); if(st&&TCAP[st]) setStep(st,true); })();
+</script>
+<script>
+/* GitHub Pages lets browsers keep this page for 10 minutes; if a newer build is live, reload onto it */
+var BUILD='b1';
+fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(h){
+  var m=h.match(/var BUILD='([^']+)'/); if(m && m[1]!==BUILD){ var q=new URLSearchParams(location.search); q.set('v',m[1]); location.replace(location.pathname+'?'+q.toString()); }
+}).catch(function(){});
+</script>
+</body>
+</html>
