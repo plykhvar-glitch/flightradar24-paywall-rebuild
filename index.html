@@ -254,6 +254,7 @@ img,video{display:block}
 .out{background:#303030}
 .flowp i,.note h4 i{border-radius:50%}
 .flowp i{background:#303030}
+.flowp i.ok{background:#2E9E4F;color:#fff}.flowp .k2b{margin-top:20px}
 .hero-frame{margin:-72px 12px 0;border-radius:20px;overflow:hidden;position:relative;min-height:820px;display:flex;align-items:center;color:#fff;background:#14181B}
 .hero-bg{position:absolute;inset:0;background:url(img/world.jpg) 62% 40%/cover;opacity:.95}
 .hero-cv{position:absolute;inset:0;width:100%;height:100%}
@@ -486,11 +487,14 @@ img,video{display:block}
       <h2 class="sec-h">Your Gold screen, <b>rebuilt around the map.</b></h2>
       <p class="sec-p">Adapty powers paywalls and subscriptions in 30,000+ apps, and we’ve studied 78,000+ paywalls to see what actually converts. We took your Gold screen, kept what is yours and suggested changes to improve conversion.</p>
       <div class="flowp">
-        <div class="k2">On the screen today</div>
-        <div><i>1</i><span><b>Free, Silver and Gold tabs.</b> Three plans, one tap apart, in your own colours. Kept.</span></div>
-        <div><i>2</i><span><b>Five feature names in blue,</b> such as “ATC boundaries” and “More flight details”. They look like links, but tapping them doesn’t open anything.</span></div>
-        <div><i>3</i><span><b>A long list of definitions.</b> The first one is “Ads removed”, which Silver also has.</span></div>
-        <div><i>4</i><span><b>A docked card with a green button.</b> The trial, the price and “Cancel anytime” are all there. Kept.</span></div>
+        <div class="k2">What already works well</div>
+        <div><i class="ok">✓</i><span><b>Free, Silver and Gold tabs.</b> Three plans, one tap apart, in your own colours.</span></div>
+        <div><i class="ok">✓</i><span><b>A docked card with a green button.</b> The trial, the price and “Cancel anytime” are all there.</span></div>
+        <div><i class="ok">✓</i><span><b>Every feature explained.</b> Anyone who wants the details can read them before paying.</span></div>
+        <div class="k2 k2b">What could work even better</div>
+        <div><i>1</i><span><b>Show the Gold features on the map.</b> “ATC boundaries” and “More flight details” are text today. A picture shows what they add.</span></div>
+        <div><i>2</i><span><b>Open with what only Gold has.</b> The list starts with “Ads removed”, which Silver also includes.</span></div>
+        <div><i>3</i><span><b>Put the monthly price next to the yearly one.</b> “Save 52%” is easier to believe when both prices are on screen.</span></div>
       </div>
     </div>
     <div>
@@ -744,7 +748,7 @@ renderTrio(); drawCol('bf'); drawCol('af'); swPaint(); fit(); paintSteps(); addE
 </script>
 <script>
 /* GitHub Pages lets browsers keep this page for 10 minutes; if a newer build is live, reload onto it */
-var BUILD='b3';
+var BUILD='b4';
 fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(h){
   var m=h.match(/var BUILD='([^']+)'/); if(m && m[1]!==BUILD){ var q=new URLSearchParams(location.search); q.set('v',m[1]); location.replace(location.pathname+'?'+q.toString()); }
 }).catch(function(){});
